@@ -1,0 +1,23 @@
+{
+  "dataset": "Online Retail (Kaggle: carrie1/ecommerce-data)",
+  "currency": "\u00a3",
+  "rows_raw": 541909,
+  "rows_clean": 520892,
+  "customers": 4332,
+  "products": 3899,
+  "countries": 38,
+  "date_from": "2010-12-01",
+  "date_to": "2011-12-08",
+  "total_revenue": 9971542.63,
+  "horizon_days": 30,
+  "demand_week_starts": [
+    "2011-12-04",
+    "2011-12-11",
+    "2011-12-18",
+    "2011-12-25"
+  ],
+  "shap_base": {
+    "Revenue": -0.0009256773628294468,
+    "Customers": 0.0007791128009557724
+  }
+}
