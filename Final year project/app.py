@@ -30,20 +30,225 @@ FEAT = {"lag1": "Previous trading day", "lag2": "2 trading days ago", "lag3": "3
 st.markdown("""
 <style>
 #MainMenu, footer {visibility: hidden;}
-.block-container {padding-top: 1.5rem;}
-.card {background:#131d3a; border:1px solid #243157; border-left:5px solid #6366f1; border-radius:14px; padding:1rem 1.2rem;}
+.block-container {max-width: 1440px; padding: 1.5rem 2.2rem 3rem 2.2rem; margin: 0 auto;}
+.card {background:#131d3a; border:1px solid #243157; border-left:5px solid #6366f1; border-radius:14px; padding:1rem 1.2rem; min-height:110px; display:flex; flex-direction:column; justify-content:center;}
 .card .lbl {font-size:.8rem; color:#9ca3af;}
 .card .val {font-size:1.9rem; font-weight:700; color:#fff; line-height:1.35;}
-.pill {display:inline-block; padding:.1rem .6rem; border-radius:8px; font-size:.75rem;}
+.pill {display:inline-block; padding:.1rem .6rem; border-radius:8px; font-size:.75rem; width:fit-content; margin-top:.2rem;}
 .pill.good {background:rgba(16,185,129,.2); color:#34d399;}
 .pill.bad {background:rgba(239,68,68,.2); color:#f87171;}
 .pill.warn {background:rgba(245,158,11,.2); color:#fbbf24;}
 .sub {color:#9ca3af; margin-top:-.6rem; margin-bottom:1rem;}
-.pcard {background:#131d3a; border:1px solid #243157; border-radius:12px; padding:.9rem 1rem; margin-bottom:.8rem;}
+.pcard {background:#131d3a; border:1px solid #243157; border-radius:12px; padding:.9rem 1rem; margin-bottom:.8rem; min-height:125px;}
 .pcard .pname {font-weight:700; color:#fff;} .pcard .pcat {color:#818cf8; font-size:.85rem;}
 .pcard .pprice {color:#34d399; font-weight:700; font-size:1.15rem;} .pcard .pscore {color:#9ca3af; font-size:.75rem;}
-.usercard {background:#131d3a; border:1px solid #243157; border-radius:12px; padding:.7rem 1rem; color:#fff;}
-.usercard span {color:#9ca3af; font-size:.8rem;}
+
+/* Professional Sidebar */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0b1226 0%, #080d1c 100%);
+    border-right: 1px solid rgba(99, 102, 241, 0.18);
+}
+section[data-testid="stSidebar"] .block-container {
+    padding: 1.35rem 1rem 1.5rem 1rem;
+}
+.sb-brand {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .2rem .25rem .4rem .25rem;
+}
+.sb-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 65%, #10b981 180%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+}
+.sb-brand-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+}
+.sb-brand-tag {
+    font-size: .75rem;
+    color: #9ca3af;
+}
+.usercard {
+    background: rgba(19, 29, 58, 0.85);
+    border: 1px solid #283763;
+    border-radius: 13px;
+    padding: .75rem .9rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin: .6rem 0 .9rem 0;
+}
+.usercard .u-name {font-weight: 600; font-size: .92rem; color: #f9fafb;}
+.usercard .u-sub {font-size: .73rem; color: #9ca3af;}
+.role-badge {
+    font-size: .7rem;
+    font-weight: 600;
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    color: #c7d2fe;
+    white-space: nowrap;
+}
+.sb-section {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: .25rem .45rem .35rem .45rem;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: .22rem;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    position: relative;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: .52rem .75rem !important;
+    margin: 0 !important;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .12s ease;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {
+    display: none !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(129, 140, 248, 0.22);
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.24) 0%, rgba(79, 70, 229, 0.1) 100%);
+    border-color: rgba(129, 140, 248, 0.45);
+    box-shadow: inset 3px 0 0 #6366f1;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label p {
+    color: #cbd5e1 !important;
+    font-size: .89rem !important;
+}
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    background: rgba(19, 29, 58, 0.9);
+    color: #e2e8f0;
+    border: 1px solid #2b3b6b;
+    border-radius: 10px;
+    padding: .55rem .85rem;
+    font-weight: 600;
+    transition: all .15s ease;
+}
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fecaca;
+}
+
+/* Auth screen styling (scoped strictly to form submit buttons) */
+.stApp:has(.auth-hero) {
+    background:
+        radial-gradient(900px 520px at 12% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(760px 480px at 88% 85%, rgba(16, 185, 129, 0.12), transparent 58%),
+        linear-gradient(180deg, #070c1b 0%, #0b1226 100%);
+}
+.auth-hero {
+    background: linear-gradient(145deg, rgba(19, 29, 58, 0.92), rgba(11, 18, 38, 0.96));
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: 20px;
+    padding: 2rem 1.9rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.auth-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #c7d2fe;
+    background: rgba(99, 102, 241, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.32);
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    margin-bottom: .9rem;
+}
+.auth-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 0 0 .6rem 0;
+}
+.auth-copy {
+    color: #9ca3af;
+    font-size: .95rem;
+    line-height: 1.55;
+    margin-bottom: 1.4rem;
+}
+.auth-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+.auth-metric {
+    background: rgba(9, 15, 33, 0.72);
+    border: 1px solid rgba(55, 72, 122, 0.6);
+    border-radius: 12px;
+    padding: .8rem .95rem;
+}
+.auth-metric b {display: block; color: #f9fafb; font-size: .9rem;}
+.auth-metric span {color: #9ca3af; font-size: .78rem;}
+.auth-card-head {
+    background: linear-gradient(160deg, rgba(20, 31, 62, 0.96), rgba(13, 21, 44, 0.98));
+    border: 1px solid rgba(129, 140, 248, 0.24);
+    border-top: 4px solid #6366f1;
+    border-radius: 18px 18px 0 0;
+    padding: 1.35rem 1.5rem .85rem 1.5rem;
+}
+.auth-card-head h3 {margin: 0; color: #fff; font-size: 1.28rem; font-weight: 700;}
+.auth-card-head p {margin: .25rem 0 0 0; color: #9ca3af; font-size: .85rem;}
+.stApp:has(.auth-hero) div[data-testid="stForm"] {
+    background: rgba(15, 24, 50, 0.92);
+    border: 1px solid rgba(129, 140, 248, 0.22);
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    padding: 1rem 1.5rem 1.4rem 1.5rem;
+}
+.stApp:has(.auth-hero) button[data-testid="stBaseButton-formSubmit"] {
+    width: 100%;
+    background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: .65rem 1rem;
+    font-weight: 600;
+}
+.stApp:has(.auth-hero) button[data-testid="stBaseButton-formSubmit"]:hover {
+    background: linear-gradient(90deg, #4f46e5 0%, #4338ca 100%);
+    color: #ffffff;
+}
+.role-label {
+    font-size: .85rem;
+    color: #e5e7eb;
+    font-weight: 500;
+    margin-bottom: .35rem;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -63,9 +268,26 @@ def card(label, value, delta=None, up_is_good=True, color=BLUE, note=None):
 def money(x):
     return f"£{x/1e6:,.2f}M" if abs(x) >= 1e6 else (f"£{x/1e3:,.1f}K" if abs(x) >= 1e4 else f"£{x:,.0f}")
 
-def style(fig, h=380):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      height=h, margin=dict(l=10, r=10, t=30, b=10), legend=dict(orientation="h", y=1.12, title=None))
+def style(fig, h=380, pie=False):
+    if pie:
+        fig.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            height=h,
+            margin=dict(l=10, r=140, t=20, b=10),
+            legend=dict(orientation="v", yanchor="middle", y=0.5, xanchor="left", x=1.02, title=None, font=dict(size=12))
+        )
+        fig.update_traces(textposition="inside", textinfo="percent")
+    else:
+        fig.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            height=h,
+            margin=dict(l=10, r=10, t=40, b=10),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, title=None)
+        )
     return fig
 
 def pct(c, p):
@@ -83,7 +305,7 @@ def init_db():
                 "severity TEXT, ref_date TEXT, message TEXT, created_at TEXT, resolved INTEGER DEFAULT 0)")
     con.execute("CREATE TABLE IF NOT EXISTS stock (StockCode TEXT PRIMARY KEY, stock INTEGER, updated_at TEXT)")
     if con.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
-        for u, p, r in [("admin", "admin123", "Admin"), ("manager", "manager123", "Manager")]:
+        for u, p, r in [("admin", "admin123", "Admin"), ("user", "user123", "User")]:
             con.execute("INSERT INTO users (username,password_hash,role,created_at) VALUES (?,?,?,?)",
                         (u, bcrypt.hashpw(p.encode(), bcrypt.gensalt()), r, now()))
     con.commit(); con.close()
@@ -165,35 +387,139 @@ if "user" not in st.session_state:
     st.session_state.user = None
 
 if st.session_state.user is None:
-    _, mid, _ = st.columns([1, 1.2, 1])
-    with mid:
-        st.markdown("<br><br>", unsafe_allow_html=True)
-        st.markdown("## 📈 RetailCast AI")
-        st.caption("Explainable retail sales forecasting platform")
-        with st.form("login"):
-            u = st.text_input("Username")
-            p = st.text_input("Password", type="password")
-            ok = st.form_submit_button("Sign In")
-        if ok:
-            con = db()
-            row = con.execute("SELECT password_hash, role FROM users WHERE username=?", (u.strip(),)).fetchone()
-            con.close()
-            if row and bcrypt.checkpw(p.encode(), row[0]):
-                st.session_state.user = {"name": u.strip(), "role": row[1]}
-                st.rerun()
-            else:
-                st.error("Invalid username or password")
+    st.markdown("<br>", unsafe_allow_html=True)
+    left_col, right_col = st.columns([1.15, 1], gap="large")
+    with left_col:
+        st.markdown(
+            f'<div class="auth-hero">'
+            f'<div class="auth-badge">📈 RetailCast AI · Hybrid XAI Suite</div>'
+            f'<div class="auth-title">Decision intelligence built for retail velocity.</div>'
+            f'<div class="auth-copy">Monitor revenue trajectories, audit SHAP feature drivers, segment RFM cohorts, '
+            f'and catch stock-out risks inside one unified workspace.</div>'
+            f'<div class="auth-pills">'
+            f'<div class="auth-metric"><b>LSTM-GRU + XGBoost</b><span>Stacked residual forecasting</span></div>'
+            f'<div class="auth-metric"><b>Global & Local SHAP</b><span>Transparent daily attribution</span></div>'
+            f'<div class="auth-metric"><b>{int(meta["customers"]):,} Customers</b><span>RFM & item-item similarity</span></div>'
+            f'<div class="auth-metric"><b>Role-Based Vault</b><span>SQLite + bcrypt protection</span></div>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    with right_col:
+        auth_tab_in, auth_tab_up, auth_tab_rst = st.tabs(["🔐 Sign In", "✨ Sign Up", "🔑 Reset Password"])
+        with auth_tab_in:
+            st.markdown(
+                '<div class="auth-card-head">'
+                '<h3>Welcome back</h3>'
+                '<p>Authenticate with your workspace credentials</p>'
+                '</div>',
+                unsafe_allow_html=True
+            )
+            with st.form("login"):
+                u = st.text_input("Username", placeholder="e.g. admin or user")
+                p = st.text_input("Password", type="password", placeholder="Enter your password")
+                ok = st.form_submit_button("Sign In")
+            if ok:
+                con = db()
+                row = con.execute("SELECT password_hash, role FROM users WHERE username=?", (u.strip(),)).fetchone()
+                con.close()
+                if row and bcrypt.checkpw(p.encode(), row[0]):
+                    st.session_state.user = {"name": u.strip(), "role": row[1]}
+                    st.rerun()
+                else:
+                    st.error("Invalid username or password")
+        with auth_tab_up:
+            st.markdown(
+                '<div class="auth-card-head">'
+                '<h3>Create workspace account</h3>'
+                '<p>Pick your access role and create an account</p>'
+                '</div>',
+                unsafe_allow_html=True
+            )
+            with st.form("signup"):
+                nu = st.text_input("Choose username", placeholder="e.g. priyanka")
+                st.markdown('<div class="role-label">Account role</div>', unsafe_allow_html=True)
+                role_choice = st.radio(
+                    "Account role",
+                    ["User", "Admin"],
+                    horizontal=True,
+                    label_visibility="collapsed",
+                    captions=["Forecasts & analytics", "Full access + Admin Panel"],
+                )
+                npw = st.text_input("Create password", type="password", placeholder="Minimum 6 characters")
+                cpw = st.text_input("Confirm password", type="password", placeholder="Re-enter password")
+                reg_ok = st.form_submit_button("Create Account")
+            if reg_ok:
+                clean_u = nu.strip()
+                if not clean_u or len(npw) < 6:
+                    st.error("Enter a username and a password of at least 6 characters.")
+                elif npw != cpw:
+                    st.error("Passwords do not match.")
+                else:
+                    try:
+                        con = db()
+                        con.execute("INSERT INTO users (username,password_hash,role,created_at) VALUES (?,?,?,?)",
+                                    (clean_u, bcrypt.hashpw(npw.encode(), bcrypt.gensalt()), role_choice, now()))
+                        con.commit(); con.close()
+                        st.session_state.user = {"name": clean_u, "role": role_choice}
+                        st.rerun()
+                    except sqlite3.IntegrityError:
+                        st.error("That username already exists.")
+        with auth_tab_rst:
+            st.markdown(
+                '<div class="auth-card-head">'
+                '<h3>Change password</h3>'
+                '<p>Verify your current credentials to update your password</p>'
+                '</div>',
+                unsafe_allow_html=True
+            )
+            with st.form("reset_pw"):
+                ru = st.text_input("Username", placeholder="Existing account username")
+                cur_pw = st.text_input("Current password", type="password", placeholder="Current password")
+                new_pw = st.text_input("New password", type="password", placeholder="Minimum 6 characters")
+                cnf_pw = st.text_input("Confirm new password", type="password", placeholder="Re-enter new password")
+                rst_ok = st.form_submit_button("Update Password")
+            if rst_ok:
+                clean_ru = ru.strip()
+                if not clean_ru or len(new_pw) < 6:
+                    st.error("Enter a valid username and a new password of at least 6 characters.")
+                elif new_pw != cnf_pw:
+                    st.error("New passwords do not match.")
+                else:
+                    con = db()
+                    row = con.execute("SELECT password_hash FROM users WHERE username=?", (clean_ru,)).fetchone()
+                    if row and bcrypt.checkpw(cur_pw.encode(), row[0]):
+                        new_hash = bcrypt.hashpw(new_pw.encode(), bcrypt.gensalt())
+                        con.execute("UPDATE users SET password_hash=? WHERE username=?", (new_hash, clean_ru))
+                        con.commit(); con.close()
+                        st.success("Password updated. You can now sign in.")
+                    else:
+                        con.close()
+                        st.error("Username or current password is incorrect.")
     st.stop()
 
 user = st.session_state.user
 
 # ---------------- SIDEBAR ----------------
-st.sidebar.markdown("## 📈 RetailCast AI")
-st.sidebar.caption("Real-time analytics and forecasting")
-st.sidebar.markdown(f'<div class="usercard">🛡️ <b>{html.escape(user["name"])}</b><br><span>{user["role"]}</span></div>',
-                    unsafe_allow_html=True)
+st.sidebar.markdown(
+    '<div class="sb-brand">'
+    '<div class="sb-logo">📈</div>'
+    '<div><div class="sb-brand-name">RetailCast AI</div>'
+    '<div class="sb-brand-tag">XAI Sales Suite</div></div>'
+    '</div>',
+    unsafe_allow_html=True
+)
+st.sidebar.markdown(
+    f'<div class="usercard">'
+    f'<div><div class="u-name">🛡️ {html.escape(user["name"])}</div>'
+    f'<div class="u-sub">Active session</div></div>'
+    f'<span class="role-badge">{html.escape(user["role"])}</span>'
+    f'</div>',
+    unsafe_allow_html=True
+)
+st.sidebar.markdown('<div class="sb-section">Workspace</div>', unsafe_allow_html=True)
 pages = ["📊 Dashboard", "🔮 Sales Forecasting", "🧠 Explainability", "🏆 Model Comparison", "🎯 Customer Segments",
-         "🛍️ Recommendations", "📦 Inventory & Demand", "🚨 KPI Alerts", "ℹ️ About"]
+         "🛍️ Recommendations", "📦 Inventory & Demand", "🚨 KPI Alerts"]
 if user["role"] == "Admin":
     pages.append("⚙️ Admin Panel")
 page = st.sidebar.radio("Navigate", pages, label_visibility="collapsed")
@@ -204,7 +530,7 @@ if st.sidebar.button("🚪 Sign Out"):
 
 # ================= DASHBOARD =================
 if page == "📊 Dashboard":
-    title("📊 Sales Dashboard", f"Real transactions from {meta['date_from']} to {meta['date_to']} | {meta['dataset']}")
+    title("📊 Sales Dashboard")
     PERIODS = {"Last 7 days": 7, "Last 30 days": 30, "Last 90 days": 90, "All time": None}
     period = st.selectbox("Period", list(PERIODS), index=1)
     n = PERIODS[period]
@@ -237,7 +563,7 @@ if page == "📊 Dashboard":
     with c6: card("🔮 Forecast customers per trading day", f"{f_cus:,.0f}", color=GREEN)
     st.markdown("---")
 
-    l, r = st.columns([1.6, 1])
+    l, r = st.columns([1.4, 1])
     with l:
         st.markdown("### 📈 Daily revenue trend")
         ma = daily.set_index("Date")["Revenue"].rolling(7).mean()
@@ -245,12 +571,12 @@ if page == "📊 Dashboard":
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=tr.index, y=tr["Revenue"], name="Revenue", fill="tozeroy", line=dict(color=BLUE)))
         fig.add_trace(go.Scatter(x=tr.index, y=ma.reindex(tr.index), name="7-day MA", line=dict(color=AMBER, dash="dot")))
-        st.plotly_chart(style(fig))
+        st.plotly_chart(style(fig, 380), use_container_width=True)
     with r:
         st.markdown("### 🧺 Revenue by category")
         c = D["cat"]
-        c = c[c["Date"].isin(cur["Date"])].groupby("Category")["Revenue"].sum().reset_index()
-        st.plotly_chart(style(px.pie(c, names="Category", values="Revenue", hole=0.55)))
+        c = c[c["Date"].isin(cur["Date"])].groupby("Category")["Revenue"].sum().sort_values(ascending=False).reset_index()
+        st.plotly_chart(style(px.pie(c, names="Category", values="Revenue", hole=0.55), 380, pie=True), use_container_width=True)
 
 # ================= SALES FORECASTING =================
 elif page == "🔮 Sales Forecasting":
@@ -282,7 +608,7 @@ elif page == "🔮 Sales Forecasting":
     fig.add_trace(go.Scatter(x=hist["Date"], y=hist[metric], name="Actual", line=dict(color=BLUE)))
     fig.add_trace(go.Scatter(x=fo["Date"], y=fo["Forecast"], name="Forecast", mode="lines+markers",
                              line=dict(color=GREEN, dash="dot")))
-    st.plotly_chart(style(fig, 420))
+    st.plotly_chart(style(fig, 420), use_container_width=True)
     st.caption("Saturdays and the Christmas closure (24 Dec to 3 Jan) are forecast as closed days, as in the previous year. "
                "The band is approximate, based on the model's past errors.")
 
@@ -293,7 +619,7 @@ elif page == "🔮 Sales Forecasting":
                             "Forecast": fut["Forecast"].round(0), "Lower": fut["Lower"].round(0),
                             "Upper": fut["Upper"].round(0),
                             "Status": np.where(fut["Forecast"] > 0, "Open", "Closed")})
-        st.dataframe(tbl, hide_index=True)
+        st.dataframe(tbl, hide_index=True, use_container_width=True)
         st.download_button("⬇️ Download forecast (CSV)", tbl.to_csv(index=False), f"forecast_{metric.lower()}.csv", "text/csv")
     with r:
         st.markdown("### 🔍 What drives this forecast (top 10)")
@@ -301,7 +627,7 @@ elif page == "🔮 Sales Forecasting":
         fig = px.bar(x=g["MeanAbsSHAP"] * 100, y=g["Feature"].map(lambda f: FEAT.get(f, f)), orientation="h",
                      color_discrete_sequence=[BLUE])
         fig.update_layout(xaxis_title="Average impact (% of recent level)", yaxis_title=None)
-        st.plotly_chart(style(fig, 380))
+        st.plotly_chart(style(fig, 380), use_container_width=True)
 
 # ================= EXPLAINABILITY =================
 elif page == "🧠 Explainability":
@@ -312,7 +638,7 @@ elif page == "🧠 Explainability":
     fig = px.bar(x=g["MeanAbsSHAP"] * 100, y=g["Feature"].map(lambda f: FEAT.get(f, f)), orientation="h",
                  color_discrete_sequence=[BLUE])
     fig.update_layout(xaxis_title="Mean |SHAP| (approx. % change vs recent level)", yaxis_title=None)
-    st.plotly_chart(style(fig, 400))
+    st.plotly_chart(style(fig, 400), use_container_width=True)
 
     st.markdown("### 🔎 Explain one day's prediction")
     sl = D["sl"][D["sl"]["Metric"] == metric]
@@ -332,7 +658,7 @@ elif page == "🧠 Explainability":
     fig = go.Figure(go.Bar(x=top["Impact"], y=top["Feature"].map(lambda f: FEAT.get(f, f)), orientation="h",
                            marker_color=[GREEN if v >= 0 else RED for v in top["Impact"]]))
     fig.update_layout(xaxis_title="Impact on this forecast (approx. % vs recent level)")
-    st.plotly_chart(style(fig, 400))
+    st.plotly_chart(style(fig, 400), use_container_width=True)
     lead = top.iloc[-1] if abs(top.iloc[-1]["Impact"]) >= abs(top.iloc[0]["Impact"]) else top.iloc[0]
     st.info(f"The biggest driver for {sel} was **{FEAT.get(lead['Feature'], lead['Feature'])}**, "
             f"which {'raised' if lead['Impact'] > 0 else 'lowered'} the forecast by about {abs(lead['Impact']):.0f}% "
@@ -345,16 +671,16 @@ elif page == "🏆 Model Comparison":
     for tab_, tgt in zip(tabs, ["Revenue", "Customers"]):
         with tab_:
             t = D["tables"][D["tables"]["Target"] == tgt].drop(columns="Target").sort_values("RMSE").reset_index(drop=True)
-            st.dataframe(t.round(2), hide_index=True)
+            st.dataframe(t.round(2), hide_index=True, use_container_width=True)
             c1, c2 = st.columns(2)
             with c1:
                 st.markdown("#### MAE and RMSE (lower is better)")
                 m = t.melt(id_vars="Model", value_vars=["MAE", "RMSE"])
                 st.plotly_chart(style(px.bar(m, x="Model", y="value", color="variable", barmode="group",
-                                             color_discrete_sequence=[BLUE, GREEN])))
+                                             color_discrete_sequence=[BLUE, GREEN])), use_container_width=True)
             with c2:
                 st.markdown("#### sMAPE % (lower is better)")
-                st.plotly_chart(style(px.bar(t, x="Model", y="sMAPE", color_discrete_sequence=[AMBER])))
+                st.plotly_chart(style(px.bar(t, x="Model", y="sMAPE", color_discrete_sequence=[AMBER])), use_container_width=True)
             prop = t[t["Model"].str.startswith("Proposed")].iloc[0]
             rank = int((t["MAE"] < prop["MAE"]).sum()) + 1
             if (t["Model"] == "ARIMA").any():
@@ -394,14 +720,14 @@ elif page == "🎯 Customer Segments":
     l, rr = st.columns(2)
     with l:
         st.markdown("### 🗺️ Cluster map (PCA)")
-        st.plotly_chart(style(px.scatter(r, x="PC1", y="PC2", color="Seg", color_discrete_map=cmap, opacity=0.6)))
+        st.plotly_chart(style(px.scatter(r, x="PC1", y="PC2", color="Seg", color_discrete_map=cmap, opacity=0.6)), use_container_width=True)
     with rr:
         st.markdown("### 💰 Revenue by segment")
-        st.plotly_chart(style(px.bar(seg, x="Seg", y="Revenue", color="Seg", color_discrete_map=cmap)))
+        st.plotly_chart(style(px.bar(seg, x="Seg", y="Revenue", color="Seg", color_discrete_map=cmap)), use_container_width=True)
     acts = [{"Segment": s, "Suggested action": SEG_ACTIONS[s.split(" (")[0]]} for s in seg["Seg"] if s.split(" (")[0] in SEG_ACTIONS]
     if acts:
         st.markdown("### 🎯 Suggested actions")
-        st.dataframe(pd.DataFrame(acts), hide_index=True)
+        st.dataframe(pd.DataFrame(acts), hide_index=True, use_container_width=True)
     st.download_button("⬇️ Download customers with segments (CSV)",
                        r[["CustomerID", "Recency", "Frequency", "Monetary", "Seg"]].to_csv(index=False),
                        "customer_segments.csv", "text/csv")
@@ -439,7 +765,7 @@ elif page == "🛍️ Recommendations":
                      orientation="h", color_discrete_sequence=[BLUE])
         fig.update_layout(xaxis_title="Match score", yaxis_title=None)
         st.markdown("### Recommendation scores")
-        st.plotly_chart(style(fig, 320))
+        st.plotly_chart(style(fig, 320), use_container_width=True)
     with tab2:
         best = int(np.argmax([prod["Revenue"].get(c, 0) for c in prod_ids]))
         c1, c2 = st.columns([3, 1])
@@ -452,9 +778,9 @@ elif page == "🛍️ Recommendations":
                             "Category": [prod["Category"].get(prod_ids[j], "") for j in top],
                             "Price": [round(float(prod["Price"].get(prod_ids[j], 0)), 2) for j in top],
                             "Similarity": ss[top].round(3)})
-        st.dataframe(out, hide_index=True)
+        st.dataframe(out, hide_index=True, use_container_width=True)
         fig = px.bar(out.iloc[::-1], x="Similarity", y="Product", orientation="h", color_discrete_sequence=[GREEN])
-        st.plotly_chart(style(fig, 340))
+        st.plotly_chart(style(fig, 340), use_container_width=True)
 
 # ================= INVENTORY & DEMAND =================
 elif page == "📦 Inventory & Demand":
@@ -478,14 +804,14 @@ elif page == "📦 Inventory & Demand":
             fig = px.bar(lo, x="Coverage_days", y="Product", orientation="h", color="Status",
                          color_discrete_map={"Critical": RED, "Low": AMBER, "Out of Stock": "#9ca3af"})
             fig.add_vline(x=7, line_dash="dash", line_color=RED)
-            st.plotly_chart(style(fig, 420))
+            st.plotly_chart(style(fig, 420), use_container_width=True)
         with r:
             st.markdown("### 📁 Stock value by category")
-            st.plotly_chart(style(px.treemap(inv[inv["Value"] > 0], path=["Category", "Product"], values="Value"), 420))
+            st.plotly_chart(style(px.treemap(inv[inv["Value"] > 0], path=["Category", "Product"], values="Value"), 420), use_container_width=True)
         st.markdown("### All tracked products")
         st.dataframe(inv.sort_values("Coverage_days")[["Product", "Category", "Stock_now", "Pred_demand", "Coverage_days", "Status"]]
                      .rename(columns={"Stock_now": "Stock", "Pred_demand": "Predicted demand (2 wk)", "Coverage_days": "Cover (days)"}),
-                     hide_index=True)
+                     hide_index=True, use_container_width=True)
     with tab2:
         c1, c2 = st.columns([3, 1])
         inv_all = inventory_table(2)
@@ -507,7 +833,7 @@ elif page == "📦 Inventory & Demand":
         fv = [row[f"Week{i+1}"] for i in range(weeks)]
         fig.add_trace(go.Scatter(x=starts[:weeks], y=fv, name="Forecast", mode="lines+markers",
                                  line=dict(color=GREEN, dash="dot")))
-        st.plotly_chart(style(fig, 400))
+        st.plotly_chart(style(fig, 400), use_container_width=True)
         st.caption(f"Week 1 starts {starts[0].strftime('%d %b %Y')} (the first week after the last complete week in the data). "
                    "The model cannot know about the Christmas closure, so use weeks 1 and 2 as the main guide.")
         st.markdown("#### ✏️ Update stock level")
@@ -558,42 +884,18 @@ elif page == "🚨 KPI Alerts":
             st.markdown("### Alert trend")
             tr = al.groupby(["ref_date", "severity"]).size().reset_index(name="Alerts")
             st.plotly_chart(style(px.bar(tr, x="ref_date", y="Alerts", color="severity",
-                                         color_discrete_map={"Critical": RED, "Warning": AMBER})))
+                                         color_discrete_map={"Critical": RED, "Warning": AMBER})), use_container_width=True)
         with r:
             st.markdown("### Alert type distribution")
-            st.plotly_chart(style(px.pie(al, names="alert_type", hole=0.55)))
+            st.plotly_chart(style(px.pie(al, names="alert_type", hole=0.55), 380, pie=True), use_container_width=True)
         st.markdown("### Alerts")
         view = al if show_res else open_al
-        st.dataframe(view[["ref_date", "alert_type", "severity", "message"]].sort_values(["severity", "ref_date"]), hide_index=True)
+        st.dataframe(view[["ref_date", "alert_type", "severity", "message"]].sort_values(["severity", "ref_date"]), hide_index=True, use_container_width=True)
         if st.button("✅ Mark all as resolved"):
             con = db(); con.execute("UPDATE alerts SET resolved=1"); con.commit(); con.close()
             st.rerun()
     else:
         st.info("No alerts yet. Click 'Run KPI Check'.")
-
-# ================= ABOUT =================
-elif page == "ℹ️ About":
-    title("ℹ️ About the Project", "Explainable AI-Based Retail Sales Forecasting Using Hybrid Deep Learning")
-    c1, c2, c3, c4 = st.columns(4)
-    with c1: card("Transactions (clean)", f"{meta['rows_clean']:,}")
-    with c2: card("Customers", f"{meta['customers']:,}", color=GREEN)
-    with c3: card("Products", f"{meta['products']:,}", color=PURPLE)
-    with c4: card("Total revenue", money(meta["total_revenue"]), color=AMBER)
-    st.markdown(f"""
-**Dataset:** {meta['dataset']}, {meta['date_from']} to {meta['date_to']}, {meta['countries']} countries.
-
-**Pipeline:** data cleaning → feature engineering (relative lags, rolling statistics, weekly cycle) → hybrid LSTM-GRU + XGBoost
-→ SHAP explanations → comparison with ARIMA, DL (MLP) and LSTM using MAE, RMSE and sMAPE.
-
-**Modules:** sales and customer forecasting, RFM customer segmentation (KMeans), item-item recommendations,
-product demand and inventory, KPI alerts, role-based access (SQLite + bcrypt).
-
-**Honest limitations**
-- The data covers about one year, so yearly seasonality cannot be learned. Forecasts follow the recent level and the weekly cycle.
-- Stock levels are simulated, because the dataset has no inventory records.
-- Product categories are assigned from keywords in product names.
-- Forecasts assume the shop closes on Saturdays and from 24 Dec to 3 Jan, as in the data.
-""")
 
 # ================= ADMIN PANEL =================
 else:
@@ -602,12 +904,12 @@ else:
     with t1:
         con = db(); us = pd.read_sql("SELECT username, role, created_at FROM users", con); con.close()
         st.markdown("### Registered users")
-        st.dataframe(us, hide_index=True)
+        st.dataframe(us, hide_index=True, use_container_width=True)
         st.markdown("### Add new user")
         with st.form("add_user"):
             nu = st.text_input("Username")
             npw = st.text_input("Password", type="password")
-            nr = st.selectbox("Role", ["Manager", "Admin"])
+            nr = st.selectbox("Role", ["User", "Admin"])
             go_ = st.form_submit_button("Create User")
         if go_:
             if not nu.strip() or len(npw) < 6:
@@ -641,4 +943,4 @@ else:
         files = pd.DataFrame([(f, round(os.path.getsize(os.path.join(DATA, f)) / 1024, 1)) for f in sorted(os.listdir(DATA))],
                              columns=["Data file", "Size (KB)"])
         st.markdown("### Data files")
-        st.dataframe(files, hide_index=True)
+        st.dataframe(files, hide_index=True, use_container_width=True)
